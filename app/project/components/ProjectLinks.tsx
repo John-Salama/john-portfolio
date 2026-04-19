@@ -10,7 +10,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
   const links = [
     {
       key: "website",
-      url: project.links.website,
+      url: project.links?.website,
       label: "Live Demo",
       icon: ExternalLink,
       className:
@@ -18,23 +18,23 @@ function ProjectLinks({ project }: ProjectLinksProps) {
     },
     {
       key: "github",
-      url: project.links.github,
-      label: project.links.github2 ? "Frontend Code" : "Source Code",
+      url: project.links?.github,
+      label: project.links?.github2 ? "Frontend Code" : "Source Code",
       icon: Github,
       className:
         "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
     },
     {
       key: "github2",
-      url: project.links.github2,
-      label: project.links.github3 ? "Backend Code" : "Server Code",
+      url: project.links?.github2,
+      label: project.links?.github3 ? "Backend Code" : "Server Code",
       icon: Github,
       className:
         "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
     },
     {
       key: "github3",
-      url: project.links.github3,
+      url: project.links?.github3,
       label: "API Code",
       icon: Github,
       className:
@@ -42,7 +42,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
     },
     {
       key: "npm",
-      url: project.links.npm,
+      url: project.links?.npm,
       label: "NPM Package",
       icon: Code,
       className:
@@ -50,7 +50,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
     },
     {
       key: "behance",
-      url: project.links.behance,
+      url: project.links?.behance,
       label: "Design Case Study",
       icon: Palette,
       className:
@@ -58,7 +58,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
     },
     {
       key: "playstore",
-      url: project.links.playstore,
+      url: project.links?.playstore,
       label: "Download App",
       icon: Download,
       className:

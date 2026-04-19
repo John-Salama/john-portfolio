@@ -125,24 +125,25 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         {/* Project Links */}
-        <div className="flex flex-wrap gap-2">
-          {project.links.website && (
-            <a
-              href={project.links.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
-                project.featured
-                  ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg hover:shadow-xl hover:from-purple-700 hover:to-blue-700"
-                  : "bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg"
-              }`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <ExternalLink size={12} />
-              Demo
-            </a>
-          )}
-          {project.links.github && (
+        {project.links && (
+          <div className="flex flex-wrap gap-2">
+            {project.links.website && (
+              <a
+                href={project.links.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
+                  project.featured
+                    ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg hover:shadow-xl hover:from-purple-700 hover:to-blue-700"
+                    : "bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg"
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ExternalLink size={12} />
+                Demo
+              </a>
+            )}
+            {project.links.github && (
             <a
               href={project.links.github}
               target="_blank"
@@ -206,23 +207,24 @@ function ProjectCard({ project, index }: ProjectCardProps) {
               Design
             </a>
           )}
-          {project.links.playstore && (
-            <a
-              href={project.links.playstore}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all hover:scale-105 active:scale-95 ${
-                project.featured
-                  ? "bg-green-500/30 text-green-700 dark:text-green-300 border border-green-400/50 hover:bg-green-500/40"
-                  : "bg-green-500/20 text-green-700 dark:text-green-300"
-              }`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Download size={12} />
-              App
-            </a>
-          )}
-        </div>
+            {project.links.playstore && (
+              <a
+                href={project.links.playstore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all hover:scale-105 active:scale-95 ${
+                  project.featured
+                    ? "bg-green-500/30 text-green-700 dark:text-green-300 border border-green-400/50 hover:bg-green-500/40"
+                    : "bg-green-500/20 text-green-700 dark:text-green-300"
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Download size={12} />
+                App
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

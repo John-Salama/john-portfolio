@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   description: string;
   tech: string[];
-  links: {
+  links?: {
     website?: string;
     github?: string;
     github2?: string;

@@ -64,6 +64,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   // Fetch project images server-side
   const projectImages = await getProjectImages(project);
 
+  // Check available content dynamically
+  const hasLinks = project.links && Object.values(project.links).some(Boolean);
+  const hasSummary = !!project.summary;
+  const hasTestAccounts = !!project.testAccounts;
+
+  // Count info cards: summary + testAccounts + technologies (always present)
+  const infoCardCount = (hasSummary ? 1 : 0) + (hasTestAccounts ? 1 : 0) + 1;
+
+  // Adaptive grid: columns adjust based on how many cards exist
+  const infoGridClass =
+    infoCardCount === 1
+      ? "grid-cols-1 max-w-2xl mx-auto w-full"
+      : infoCardCount === 2
+        ? "grid-cols-1 md:grid-cols-2"
+        : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+
   return (
     <div className="min-h-screen bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
@@ -71,15 +87,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <ProjectGallery project={project} projectImages={projectImages} />
 
-        <div className="grid lg:grid-cols-3 gap-8 sm:gap-12">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-8 sm:space-y-12">
-            <ProjectLinks project={project} />
-            <ProjectSummary project={project} />
-          </div>
+        <div className="mt-8 sm:mt-12 space-y-8 sm:space-y-12">
+          {/* Project Links - always full width */}
+          {hasLinks && <ProjectLinks project={project} />}
 
-          {/* Sidebar */}
-          <ProjectSidebar project={project} />
+          {/* Info cards grid - adapts columns to card count */}
+          <div className={`grid ${infoGridClass} gap-6 sm:gap-8 items-start`}>
+            <ProjectSummary project={project} />
+            <ProjectSidebar project={project} />
+          </div>
         </div>
       </div>
     </div>

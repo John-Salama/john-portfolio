@@ -1,8 +1,32 @@
 [
   {
+    "id": "RealSoftHouse",
+    "title": "RealSoftHouse App",
+    "description": "A comprehensive and highly scalable training center management system engineered to centralize the operations of vast educational facilities. It features powerful modules for managing the complete student lifecycle, dynamic course scheduling, employee payroll and HR tasks, detailed financial analytics, and robust role-based access controls.",
+    "tech": [
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Docker"
+    ],
+    "summary": "Full-stack training center management system with student lifecycle tracking, HR & operations management, online exams, financial analytics, and automated cron jobs for operational efficiency. Features RBAC and complete Docker containerization.",
+    "image": "/data/RealSoftHouse/1.png",
+    "featured": true,
+    "config": {
+      "imageConfig": {
+        "type": "standard",
+        "maxImages": 1,
+        "consecutiveMisses": 1
+      }
+    }
+  },
+  {
     "id": "meet-realsofthouse",
     "title": "Meet RealSoftHouse",
-    "description": "A professional, self-hosted real-time video conferencing solution built for high-fidelity audio/video communication with cross-platform support (Web & Mobile), screen sharing, session recording, and virtual backgrounds.",
+    "description": "A professional, self-hosted real-time video conferencing solution built for high-fidelity audio and video communication. It features seamless cross-platform support for both Web and Mobile interfaces, alongside advanced capabilities like screen sharing, cloud session recording, and interactive virtual backgrounds tailored for enterprise use.",
     "tech": [
       "React 19",
       "TypeScript",
@@ -37,9 +61,34 @@
     }
   },
   {
+    "id": "RealSoftHouseStudentPortal",
+    "title": "Real Soft House Student Portal",
+    "description": "A modern, full-stack student portal built as a digital companion for managing educational journeys seamlessly. It allows students to reliably track their courses, complete online exams with AI-powered personalized feedback, review past sessions, manage payments, and even improve their language skills through an interactive AI English Tutor equipped with high-quality text-to-speech.",
+    "tech": [
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Groq AI",
+      "Kokoro TTS",
+      "Docker"
+    ],
+    "summary": "Student portal application featuring AI-powered exam reviews, an interactive English language tutor using text-to-speech, real-time dashboard analytics, and PWA support for comprehensive educational access.",
+    "image": "/data/RealSoftHouseStudentPortal/1.png",
+    "featured": true,
+    "config": {
+      "imageConfig": {
+        "type": "standard",
+        "maxImages": 1,
+        "consecutiveMisses": 1
+      }
+    }
+  },
+  {
     "id": "airaware",
     "title": "AirAware",
-    "description": "A comprehensive air quality monitoring platform that helps users track and analyze air pollution data with real-time updates and AI-powered insights.",
+    "description": "A comprehensive air quality monitoring platform that helps users track and analyze air pollution data with real-time updates and AI-powered insights. By integrating IoT sensors with predictive machine learning models, communities can receive accurate forecasts and critical alerts to proactively safeguard public health and the environment.",
     "tech": [
       "React",
       "Material UI",
@@ -76,7 +125,7 @@
   {
     "id": "error20",
     "title": "Error20",
-    "description": "A cross-platform coding challenge and learning platform available on web and mobile, helping developers improve their programming skills.",
+    "description": "A bilingual, cross-platform educational platform available natively on web and mobile. Designed to help young adults navigate their career paths and improve their programming skills, it offers robust self-assessment tools, immersive workshops, community support, and extensive learning resources.",
     "tech": ["Next.js", "Tailwind CSS", "React Native", "NativeWind"],
     "links": {
       "website": "https://error20.vercel.app/",
@@ -111,7 +160,7 @@
   {
     "id": "ai-text-detector",
     "title": "AI Text Detector",
-    "description": "An intelligent tool that detects AI-generated text with high accuracy, available as both a web app and npm package for developers.",
+    "description": "An intelligent, high-accuracy tool designed to reliably detect AI-generated text using sophisticated linguistic analysis and perplexity scoring. Available as both an open-source web application and a zero-dependency npm package, it empowers developers to seamlessly integrate neural pattern recognition into their own products.",
     "tech": ["Next.js", "Tailwind CSS", "AI/ML"],
     "links": {
       "website": "https://ai-detector-demo.vercel.app/",
@@ -133,7 +182,7 @@
   {
     "id": "rcsandwitch",
     "title": "RCsandwitch",
-    "description": "An innovative food ordering platform with modern UI/UX design, providing seamless online ordering experience for restaurants and customers.",
+    "description": "An innovative, full-stack food ordering platform tailored with modern UI/UX principles to deliver a seamless online ordering experience. It offers an intuitive customer interface paired with a comprehensive administrative dashboard for real-time order tracking, secure authentication, and optimized restaurant inventory management.",
     "tech": [
       "Next.js",
       "Tailwind CSS",
@@ -166,7 +215,7 @@
   {
     "id": "pinterest-clone",
     "title": "Pinterest Clone",
-    "description": "A fully functional Pinterest clone with image uploading, board creation, and social features built with modern React architecture.",
+    "description": "A fully functional Pinterest-inspired gallery application featuring seamless image uploading, custom board creation, and robust social engagement features. Built on a modern React architecture, it boasts a responsive masonry grid layout, powerful search capabilities, and intuitive user authentication for a complete social media experience.",
     "tech": ["React", "Tailwind CSS"],
     "links": {
       "website": "https://pinterest-clone-new.vercel.app/",
@@ -186,7 +235,7 @@
   {
     "id": "local-coding-exam",
     "title": "Local Coding Exam System",
-    "description": "A secure local examination system for coding assessments, ensuring fair evaluation in educational institutions.",
+    "description": "A highly secure, offline local examination system purpose-built for conducting rigorous coding assessments. It ensures fair evaluation across educational institutions by integrating practical features such as server-side timers, real-time syntax highlighting, automatic background submissions, and strict IP tracking to prevent academic dishonesty.",
     "tech": ["Python", "Flask", "HTML", "CSS"],
     "links": {
       "github": "https://github.com/John-Salama/Local-Codeing-Exam-System",
@@ -210,7 +259,7 @@
   {
     "id": "cpp-python-translator",
     "title": "C++ Python Translator",
-    "description": "An intelligent code translator that converts C++ code to Python, helping developers migrate and learn between programming languages.",
+    "description": "An intelligent, real-time code translation utility that expertly converts complex C++ control structures directly into Python syntax. It acts as an invaluable educational tool to help developers seamlessly migrate logic between languages, providing a guided web interface to understand nuanced syntax differences step-by-step.",
     "tech": ["React", "Tailwind CSS", "JavaScript", "Node.js", "C++"],
     "links": {
       "github": "https://github.com/John-Salama/cpp_python_translator",
@@ -230,7 +279,7 @@
   {
     "id": "student-id-dashboard",
     "title": "Student ID Card Dashboard",
-    "description": "A comprehensive dashboard for managing student ID cards at Helwan University with modern design and efficient data management.",
+    "description": "A comprehensive administrative dashboard specifically designed to streamline the management of student ID cards for Helwan University. Equipped with a modern interface and highly efficient data processing capabilities, it facilitates bulk photo uploads, card design customization, batch processing, and extensive administrative oversight.",
     "tech": ["React", "Tailwind CSS", "JavaScript", "Node.js", "MongoDB"],
     "links": {
       "behance": "https://www.behance.net/gallery/231193675/Student-ID-Card-Dashboard"
@@ -249,7 +298,7 @@
   {
     "id": "personal-exam-app",
     "title": "Student Interview Platform",
-    "description": "A digital platform for conducting student interviews and assessments at Helwan University with streamlined evaluation processes.",
+    "description": "A state-of-the-art digital evaluation platform for effectively conducting standardized student interviews and academic assessments at Helwan University. It streamlines the entire review process by incorporating dynamic scheduling systems, standardized scoring forms, real-time progress tracking, and robust reporting mechanisms.",
     "tech": ["React", "Tailwind CSS", "JavaScript", "Node.js", "MongoDB"],
     "links": {
       "behance": "https://www.behance.net/gallery/231192479/personal-exam-app"
@@ -268,7 +317,7 @@
   {
     "id": "student-admission",
     "title": "Student Admission System",
-    "description": "A comprehensive student admission management system for Helwan University with automated processing and tracking capabilities.",
+    "description": "A comprehensive and scalable admission management system built for Helwan University to handle the entire student enrollment lifecycle. It drastically reduces administrative overhead through automated application workflows, strict document verification, dynamic merit-based ranking, multi-stage applicant processing, and deep data analytics.",
     "tech": ["React", "Tailwind CSS", "JavaScript", "Node.js", "MongoDB"],
     "links": {
       "behance": "https://www.behance.net/gallery/231193315/Student-Admission"
@@ -287,7 +336,7 @@
   {
     "id": "ebook-platform",
     "title": "eBook Platform",
-    "description": "A modern digital library platform for Helwan University enabling students to access and manage educational content online.",
+    "description": "A modern, interactive digital library platform tailored for Helwan University that allows students to easily access and manage vast collections of educational content. Key features include a robust online reading interface, multi-format file support, intelligent recommendation engines, bookmarking, and offline reading capabilities.",
     "tech": ["React", "Tailwind CSS", "JavaScript", "Node.js", "MongoDB"],
     "links": {
       "behance": "https://www.behance.net/gallery/231192159/eBook-Platform"
