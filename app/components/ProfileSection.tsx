@@ -16,8 +16,8 @@ const contactMethods = [
     icon: Phone,
     text: "Phone",
     color: "text-green-500",
-    href: "tel:+201207252426",
-    label: "+201207252426",
+    href: "tel:+201040831837",
+    label: "+201040831837",
   },
   {
     icon: Github,
@@ -51,7 +51,7 @@ const contactMethods = [
 
 const ContactItem = memo(
   ({ contact }: { contact: (typeof contactMethods)[number] }) => (
-    <div className="bg-gray-50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200 dark:border-gray-700/50 rounded-xl p-3 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
+    <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl p-3 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-md hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
       {contact.href ? (
         <a
           href={contact.href}
@@ -62,7 +62,7 @@ const ContactItem = memo(
           className="flex items-center space-x-3 w-full"
         >
           <contact.icon
-            className={`${contact.color} transition-transform duration-400 ease-out hover:scale-110`}
+            className={`${contact.color} transition-transform duration-400 ease-out hover:scale-105`}
             size={18}
           />
           <div className="flex-1">
@@ -98,12 +98,12 @@ function ProfileSection() {
     <div className="sidebar-responsive bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl lg:border-r border-gray-200 dark:border-gray-700/50 p-6 lg:p-8 lg:overflow-y-auto shadow-lg dark:shadow-none">
       {/* Profile Section */}
       <div className="text-center mb-8">
-        <div className="w-32 h-32 lg:w-40 lg:h-40 mx-auto mb-4 lg:mb-6 rounded-full overflow-hidden border-4 border-purple-500/20 shadow-2xl relative hover:border-purple-500/40 hover:shadow-purple-500/20 hover:scale-105 transition-all duration-500 ease-out">
+        <div className="w-32 h-32 lg:w-40 lg:h-40 mx-auto mb-4 lg:mb-6 rounded-full overflow-hidden border-4 border-purple-500/20 shadow-2xl relative hover:border-purple-500/40 hover:shadow-purple-500/20 hover:scale-[1.02] transition-all duration-500 ease-out">
           <Image
             src="/data/my.jpg"
             alt="John Salama Beshay"
             fill
-            className="object-cover object-center hover:scale-110 transition-transform duration-700 ease-out"
+            className="object-cover object-center hover:scale-105 transition-transform duration-700 ease-out"
             sizes="(max-width: 768px) 128px, 160px"
             priority
           />
@@ -113,10 +113,10 @@ function ProfileSection() {
           John Salama Beshay
         </h1>
         <p className="text-lg lg:text-xl text-gray-600 dark:text-gray-300 mb-2">
-          Software Engineer
+          Senior Full Stack Engineer
         </p>
         <p className="text-sm lg:text-base text-gray-700 dark:text-gray-400">
-          Full-Stack Developer (MERN Stack, React Native)
+          React · Node.js · Python · AI
         </p>
       </div>
 
@@ -126,12 +126,12 @@ function ProfileSection() {
           About Me
         </h3>
         <p className="text-sm lg:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-          Hey there! 👋 I'm a software engineer with experience in full-stack
-          development (MERN Stack, React Native) seeking challenging
-          opportunities to leverage my skills. Committed to delivering
-          high-quality solutions and contributing to innovative projects.
-          Passionate about continuous learning and growth in software
-          engineering principles and technologies.
+          Hey there! 👋 I'm a full stack engineer who owns products end to
+          end, from architecture to deployment. At I/O Lab I build enterprise
+          AI platforms: stock-market intelligence, Arabic document OCR, RAG
+          and multi-agent systems. I also designed and built the complete
+          platform of a 13-branch training company, with its ERP, live
+          classes, video streaming and student portal.
         </p>
       </section>
 
@@ -140,7 +140,7 @@ function ProfileSection() {
         <h3 className="text-lg lg:text-xl font-bold mb-3 lg:mb-4 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
           Education
         </h3>
-        <div className="bg-gray-50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200 dark:border-gray-700/50 rounded-xl p-4 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
+        <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl p-4 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
           <h4 className="font-semibold text-lg text-gray-900 dark:text-white mb-1">
             Computer Engineering (Bachelor's Degree)
           </h4>

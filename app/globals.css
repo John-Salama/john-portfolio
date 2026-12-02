@@ -77,12 +77,7 @@ a,
 .card,
 .project-card,
 [role="button"] {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Smooth hover transitions */
-*:hover {
-  transition-duration: 0.2s;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Override Tailwind default timing functions with smooth easing */
@@ -107,10 +102,10 @@ a,
   transition-duration: 250ms !important;
 }
 
-/* Optimize image rendering */
+/* Let the browser smooth images when it resizes them. "crisp-edges" made
+   resized screenshots look pixelated. */
 img {
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
+  image-rendering: auto;
 }
 
 /* Custom CSS Variables */

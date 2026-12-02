@@ -1,5 +1,6 @@
 import { memo } from "react";
 import {
+  Brain,
   Code2,
   Database,
   Smartphone,
@@ -34,11 +35,29 @@ const skillsData = [
     skills: [
       "Node.js",
       "Express.js",
+      "NestJS",
+      "Python",
+      "FastAPI",
       "Flask",
       "REST API",
       "Socket.io",
       "JWT",
       "OAuth",
+    ],
+  },
+  {
+    category: "AI & LLM",
+    icon: Brain,
+    color: "from-fuchsia-500 to-purple-500",
+    bgColor: "bg-fuchsia-500/20",
+    textColor: "text-fuchsia-700 dark:text-fuchsia-300",
+    skills: [
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "Multi-agent systems",
+      "MCP",
+      "Gemini",
     ],
   },
   {
@@ -57,13 +76,21 @@ const skillsData = [
     textColor: "text-orange-700 dark:text-orange-300",
     skills: ["React Native", "Expo", "Android", "iOS"],
   },
+  {
+    category: "Cloud & DevOps",
+    icon: Wrench,
+    color: "from-slate-500 to-gray-600",
+    bgColor: "bg-slate-500/20",
+    textColor: "text-slate-700 dark:text-slate-300",
+    skills: ["Google Cloud", "Docker", "Caddy", "Nginx", "Linux", "Git"],
+  },
 ];
 
 const SkillCategory = memo(
   ({ category }: { category: (typeof skillsData)[number] }) => {
     const Icon = category.icon;
     return (
-      <div className="bg-gray-50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200 dark:border-gray-700/50 rounded-xl p-4 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
+      <div className="bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl p-4 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
         <div className="flex items-center mb-3">
           <div
             className={`w-8 h-8 bg-gradient-to-r ${category.color} rounded-lg flex items-center justify-center mr-3 shadow-lg group-hover:shadow-xl transition-shadow duration-500`}
@@ -78,7 +105,7 @@ const SkillCategory = memo(
           {category.skills.map((skill) => (
             <span
               key={skill}
-              className={`px-3 py-1.5 text-xs rounded-full font-medium ${category.bgColor} ${category.textColor} transition-all duration-400 ease-out hover:scale-105 hover:shadow-sm`}
+              className={`px-3 py-1.5 text-xs rounded-full font-medium ${category.bgColor} ${category.textColor} transition-all duration-400 ease-out hover:scale-[1.02] hover:shadow-sm`}
             >
               {skill}
             </span>

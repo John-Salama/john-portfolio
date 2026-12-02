@@ -24,7 +24,7 @@ function ProjectSummary({ project }: ProjectSummaryProps) {
     <>
       {/* Summary Card */}
       {project.summary && (
-        <div className="bg-white dark:bg-gray-800/50 backdrop-blur-xl border border-gray-200 dark:border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg dark:shadow-none transition-all duration-500 ease-out hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-xl hover:-translate-y-1">
+        <div className="bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg dark:shadow-none transition-all duration-500 ease-out hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-xl hover:-translate-y-1">
           <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
             Project Summary
           </h3>
@@ -36,7 +36,7 @@ function ProjectSummary({ project }: ProjectSummaryProps) {
 
       {/* Test Accounts Card */}
       {project.testAccounts && (
-        <div className="bg-gradient-to-br from-emerald-50/50 to-blue-50/50 dark:from-emerald-900/20 dark:to-blue-900/20 backdrop-blur-xl border border-emerald-200/30 dark:border-emerald-800/30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg dark:shadow-none transition-all duration-500 ease-out hover:shadow-xl hover:-translate-y-1">
+        <div className="bg-gradient-to-br from-emerald-50/50 to-blue-50/50 dark:from-emerald-900/20 dark:to-blue-900/20 border border-emerald-200/30 dark:border-emerald-800/30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg dark:shadow-none transition-all duration-500 ease-out hover:shadow-xl hover:-translate-y-1">
           <div className="flex items-center gap-2 mb-3 sm:mb-4">
             <div className="w-5 h-5 sm:w-6 sm:h-6 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-lg flex items-center justify-center">
               <svg
@@ -63,7 +63,7 @@ function ProjectSummary({ project }: ProjectSummaryProps) {
               return (
                 <div
                   key={role}
-                  className="bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm rounded-lg sm:rounded-xl p-3 sm:p-4 border border-white/50 dark:border-gray-700/50"
+                  className="bg-white/70 dark:bg-gray-800/70 rounded-lg sm:rounded-xl p-3 sm:p-4 border border-white/50 dark:border-gray-700/50"
                 >
                   <div className="flex items-center gap-2 mb-2 sm:mb-3">
                     <div className="w-3 h-3 sm:w-4 sm:h-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">

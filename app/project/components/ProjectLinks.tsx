@@ -1,5 +1,12 @@
 import { memo } from "react";
-import { Github, ExternalLink, Download, Code, Palette } from "lucide-react";
+import {
+  Github,
+  ExternalLink,
+  Download,
+  Code,
+  Palette,
+  Globe,
+} from "lucide-react";
 import { Project } from "../../types/project";
 
 interface ProjectLinksProps {
@@ -8,6 +15,14 @@ interface ProjectLinksProps {
 
 function ProjectLinks({ project }: ProjectLinksProps) {
   const links = [
+    {
+      key: "live",
+      url: project.links?.live,
+      label: "Visit Live Site",
+      icon: Globe,
+      className:
+        "bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700",
+    },
     {
       key: "website",
       url: project.links?.website,
@@ -22,7 +37,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
       label: project.links?.github2 ? "Frontend Code" : "Source Code",
       icon: Github,
       className:
-        "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
+        "bg-gray-100 dark:bg-gray-700/50 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
     },
     {
       key: "github2",
@@ -30,7 +45,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
       label: project.links?.github3 ? "Backend Code" : "Server Code",
       icon: Github,
       className:
-        "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
+        "bg-gray-100 dark:bg-gray-700/50 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
     },
     {
       key: "github3",
@@ -38,7 +53,7 @@ function ProjectLinks({ project }: ProjectLinksProps) {
       label: "API Code",
       icon: Github,
       className:
-        "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
+        "bg-gray-100 dark:bg-gray-700/50 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700",
     },
     {
       key: "npm",
@@ -84,15 +99,15 @@ function ProjectLinks({ project }: ProjectLinksProps) {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl transition-all duration-500 ease-out hover:scale-105 hover:shadow-lg hover:-translate-y-0.5 touch-manipulation ${className}`}
+            className={`flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-lg hover:-translate-y-0.5 touch-manipulation ${className}`}
           >
             <Icon
               size={18}
-              className="sm:hidden transition-transform duration-400 ease-out hover:scale-110"
+              className="sm:hidden transition-transform duration-400 ease-out hover:scale-105"
             />
             <Icon
               size={20}
-              className="hidden sm:block transition-transform duration-400 ease-out hover:scale-110"
+              className="hidden sm:block transition-transform duration-400 ease-out hover:scale-105"
             />
             <span className="font-medium text-sm sm:text-base">{label}</span>
           </a>

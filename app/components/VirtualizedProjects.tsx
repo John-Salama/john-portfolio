@@ -51,7 +51,7 @@ function VirtualizedProjects({ projects }: VirtualizedProjectsProps) {
       </div>
       {filteredProjects.length === 0 && (
         <div className="text-center py-12">
-          <div className="bg-white/10 dark:bg-black/10 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-2xl p-8 max-w-md mx-auto">
+          <div className="bg-white/10 dark:bg-black/10 border border-white/20 dark:border-white/10 rounded-2xl p-8 max-w-md mx-auto">
             <Code className="mx-auto mb-4 text-gray-400" size={48} />
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               No projects found

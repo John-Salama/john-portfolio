@@ -6,6 +6,7 @@ import Image from "next/image";
 import {
   Github,
   ExternalLink,
+  Globe,
   Star,
   Code,
   Palette,
@@ -18,6 +19,7 @@ interface Project {
   description: string;
   tech: string[];
   links: {
+    live?: string;
     website?: string;
     github?: string;
     github2?: string;
@@ -49,10 +51,12 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         project.featured
           ? "featured-project bg-white dark:bg-gray-800 border-l-4 border-l-purple-500 border border-gray-100 dark:border-gray-700 shadow-xl hover:shadow-[0_20px_50px_rgba(139,92,246,0.15)] dark:hover:shadow-[0_20px_50px_rgba(139,92,246,0.3)]"
           : "bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 shadow-lg dark:shadow-none"
-      } backdrop-blur-xl rounded-2xl p-6 hover:shadow-2xl transition-all duration-500 ease-out cursor-pointer overflow-hidden hover:scale-[1.02] will-change-transform`}
+      } rounded-2xl p-6 hover:shadow-2xl cursor-pointer overflow-hidden hover:scale-[1.02]`}
       onClick={handleClick}
       style={{
-        transition: "all 0.3s ease-in-out",
+        // Animate only what changes on hover; "all" plus a live blur made the page lag.
+        transition:
+          "scale 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
       }}
     >
       {/* Project Image */}
@@ -67,7 +71,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
           src={project.image}
           alt={project.title}
           fill
-          className="object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           priority={index < 3} // Only prioritize first 3 images (above fold)
           fetchPriority={index === 0 ? "high" : "auto"} // LCP optimization for first image
@@ -117,7 +121,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 project.featured
                   ? "bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-700/50"
                   : "bg-gray-100 dark:bg-gray-700/50 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600/50"
-              } hover:scale-105 transition-transform duration-200`}
+              } hover:scale-[1.02] transition-transform duration-200`}
             >
               {tech}
             </span>
@@ -127,12 +131,24 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Project Links */}
         {project.links && (
           <div className="flex flex-wrap gap-2">
+            {project.links.live && (
+              <a
+                href={project.links.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg hover:shadow-xl hover:from-purple-700 hover:to-blue-700"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Globe size={12} />
+                Live Site
+              </a>
+            )}
             {project.links.website && (
               <a
                 href={project.links.website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
+                className={`flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] ${
                   project.featured
                     ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg hover:shadow-xl hover:from-purple-700 hover:to-blue-700"
                     : "bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg"
@@ -148,10 +164,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
+              className={`flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] ${
                 project.featured
-                  ? "bg-gray-100 dark:bg-black/30 backdrop-blur-sm border-2 border-purple-400/50 text-gray-700 dark:text-gray-300 hover:border-purple-500 hover:shadow-lg"
-                  : "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:shadow-lg"
+                  ? "bg-gray-100 dark:bg-black/30 border-2 border-purple-400/50 text-gray-700 dark:text-gray-300 hover:border-purple-500 hover:shadow-lg"
+                  : "bg-gray-100 dark:bg-gray-700/50 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:shadow-lg"
               }`}
               onClick={(e) => e.stopPropagation()}
             >
@@ -164,10 +180,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.links.github2}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
+              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] ${
                 project.featured
-                  ? "bg-gray-100 dark:bg-black/30 backdrop-blur-sm border border-purple-400/50 text-gray-700 dark:text-gray-300 hover:border-purple-500"
-                  : "bg-gray-100 dark:bg-gray-700/50 backdrop-blur-sm border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300"
+                  ? "bg-gray-100 dark:bg-black/30 border border-purple-400/50 text-gray-700 dark:text-gray-300 hover:border-purple-500"
+                  : "bg-gray-100 dark:bg-gray-700/50 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300"
               }`}
               onClick={(e) => e.stopPropagation()}
             >
@@ -180,7 +196,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.links.npm}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-105 active:scale-95 ${
+              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] ${
                 project.featured
                   ? "bg-red-500/30 text-red-700 dark:text-red-300 border border-red-400/50 hover:bg-red-500/40"
                   : "bg-red-500/20 text-red-700 dark:text-red-300"
@@ -196,7 +212,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
               href={project.links.behance}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all hover:scale-105 active:scale-95 ${
+              className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] ${
                 project.featured
                   ? "bg-blue-500/30 text-blue-700 dark:text-blue-300 border border-blue-400/50 hover:bg-blue-500/40"
                   : "bg-blue-500/20 text-blue-700 dark:text-blue-300"
@@ -212,7 +228,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 href={project.links.playstore}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all hover:scale-105 active:scale-95 ${
+                className={`flex items-center gap-1 px-2 py-2 text-xs font-medium rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] ${
                   project.featured
                     ? "bg-green-500/30 text-green-700 dark:text-green-300 border border-green-400/50 hover:bg-green-500/40"
                     : "bg-green-500/20 text-green-700 dark:text-green-300"

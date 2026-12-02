@@ -16,7 +16,7 @@ function Skeleton({ className = "" }: SkeletonProps) {
 
 function ProjectCardSkeleton() {
   return (
-    <div className="bg-white/10 dark:bg-black/10 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-2xl p-6">
+    <div className="bg-white/10 dark:bg-black/10 border border-white/20 dark:border-white/10 rounded-2xl p-6">
       <Skeleton className="h-40 mb-4 rounded-xl" />
       <Skeleton className="h-6 mb-2" />
       <Skeleton className="h-4 mb-4 w-4/5" />

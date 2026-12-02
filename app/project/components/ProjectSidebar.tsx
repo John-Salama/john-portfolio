@@ -8,14 +8,14 @@ interface ProjectSidebarProps {
 
 function ProjectSidebar({ project }: ProjectSidebarProps) {
   return (
-    <div className="bg-white dark:bg-gray-800/50 backdrop-blur-xl border border-gray-200 dark:border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-all duration-500 ease-out hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-xl hover:-translate-y-1 shadow-lg dark:shadow-none">
+    <div className="bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 transition-all duration-500 ease-out hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-xl hover:-translate-y-1 shadow-lg dark:shadow-none">
       <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 flex items-center transition-colors duration-300 ease-out">
         <Tag
-          className="mr-2 sm:mr-3 text-blue-500 sm:hidden transition-all duration-400 ease-out hover:text-blue-400 hover:scale-110"
+          className="mr-2 sm:mr-3 text-blue-500 sm:hidden transition-all duration-400 ease-out hover:text-blue-400 hover:scale-105"
           size={20}
         />
         <Tag
-          className="mr-2 sm:mr-3 text-blue-500 hidden sm:block transition-all duration-400 ease-out hover:text-blue-400 hover:scale-110"
+          className="mr-2 sm:mr-3 text-blue-500 hidden sm:block transition-all duration-400 ease-out hover:text-blue-400 hover:scale-105"
           size={24}
         />
         <span>Technologies Used</span>
@@ -24,7 +24,7 @@ function ProjectSidebar({ project }: ProjectSidebarProps) {
         {project.tech.map((tech) => (
           <div
             key={tech}
-            className="bg-gray-50 dark:bg-gray-700/50 backdrop-blur-xl border border-gray-200 dark:border-gray-600/50 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center flex-grow md:flex-grow-0 hover:scale-105 transition-all duration-500 ease-out hover:bg-gray-100 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-500 hover:shadow-md hover:-translate-y-0.5 shadow-sm"
+            className="bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600/50 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center flex-grow md:flex-grow-0 hover:scale-[1.02] transition-all duration-500 ease-out hover:bg-gray-100 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-500 hover:shadow-md hover:-translate-y-0.5 shadow-sm"
           >
             <span className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white transition-colors duration-500 ease-out whitespace-nowrap">
               {tech}

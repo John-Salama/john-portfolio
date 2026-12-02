@@ -2,24 +2,43 @@ import { memo } from "react";
 
 const experienceData = [
   {
-    title: "Software Developer",
-    company:
-      "Research and Development Center (Egyptian Air Defense Military Commands)",
-    period: "May 2024 - OCT 2024",
-    type: "Full-time",
+    title: "Full Stack Engineer",
+    company: "I/O Lab",
+    period: "Feb 2026 - Present",
+    type: "Full-time · Hybrid",
     description:
-      "Developing advanced missile systems simulators for military training.",
-    technologies: ["React.js", "Electron.js", "Node.js", "GIS", "C++", "C#"],
-    isCurrent: false,
+      "Building enterprise AI platforms for Miraf Technologies: Madmaj, an AI research platform for 5,700+ US stocks scored by 33 LLM agents; Rawaj, a multi-agent marketing-campaign generator; and Yamamah, an Arabic government-document platform with GPU OCR and RAG chat.",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "React Native",
+      "LangChain",
+      "LangGraph",
+      "Google Cloud",
+    ],
+    isCurrent: true,
     dotColor: "from-green-500 to-emerald-500",
   },
   {
     title: "Software Developer",
-    company: "CTC (Helwan University)",
-    period: "07/2023 - 12/2023",
+    company:
+      "Research and Development Center (Egyptian Air Defense Military Commands)",
+    period: "May 2024 - Sep 2025",
+    type: "Full-time",
+    description:
+      "Developed advanced missile systems simulators for military training.",
+    technologies: ["React.js", "Electron.js", "Node.js", "GIS", "C++", "C#"],
+    isCurrent: false,
+    dotColor: "from-blue-500 to-indigo-500",
+  },
+  {
+    title: "Full Stack Developer",
+    company: "CITC (Helwan University)",
+    period: "Jul 2023 - Dec 2023",
     type: "6 months",
     description:
-      "Full Stack Web Developer (MERN) at Communication and Technology Center - Helwan University, Developed Web Application for The University",
+      "Built MERN web apps for the university: a student admission app serving 70,000+ users, an e-book platform, and student interview and ID apps.",
     technologies: [
       "JavaScript",
       "React",
@@ -53,13 +72,13 @@ function ExperienceTimeline() {
           >
             {/* Timeline Dot */}
             <div
-              className={`relative z-10 w-8 h-8 bg-gradient-to-r ${experience.dotColor} rounded-full flex items-center justify-center mr-4 shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-500 ease-out`}
+              className={`relative z-10 w-8 h-8 bg-gradient-to-r ${experience.dotColor} rounded-full flex items-center justify-center mr-4 shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-500 ease-out`}
             >
               <div className="w-3 h-3 bg-white rounded-full"></div>
             </div>
 
             {/* Content */}
-            <div className="flex-1 bg-gray-50 dark:bg-gray-800/50 backdrop-blur-sm border border-gray-200 dark:border-gray-700/50 rounded-xl p-4 ml-2 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
+            <div className="flex-1 bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700/50 rounded-xl p-4 ml-2 hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-500 ease-out shadow-sm">
               <div className="flex items-center justify-between mb-2">
                 <h4 className="font-semibold text-lg text-gray-900 dark:text-white">
                   {experience.title}
@@ -87,7 +106,7 @@ function ExperienceTimeline() {
                       experience.isCurrent
                         ? "bg-green-500/20 text-green-700 dark:text-green-300"
                         : "bg-orange-500/20 text-orange-700 dark:text-orange-300"
-                    } hover:scale-105 hover:shadow-sm transition-all duration-400 ease-out`}
+                    } hover:scale-[1.02] hover:shadow-sm transition-all duration-400 ease-out`}
                   >
                     {tech}
                   </span>

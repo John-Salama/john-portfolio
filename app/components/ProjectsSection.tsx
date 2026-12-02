@@ -38,7 +38,7 @@ function ProjectsSection({ projects }: ProjectsSectionProps) {
   }, [projects]);
 
   return (
-    <div className="projects-container bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl py-8 lg:py-12 lg:overflow-y-auto">
+    <div className="projects-container bg-white/80 dark:bg-gray-900/80 py-8 lg:py-12 lg:overflow-y-auto">
       <div className="w-full h-full px-4 sm:px-6 lg:px-8 pb-12">
         <div className="mb-12 pt-4">
           <div className="text-center mb-8">

@@ -1,5 +1,94 @@
 [
   {
+    "id": "madmaj",
+    "title": "Madmaj",
+    "description": "An AI research platform for 5,700+ US stocks, in Arabic and English. Every night a five-layer pipeline of 33 LLM agents analyses each stock across financials, fundamentals, technicals, sentiment and risk, and readers get one plain verdict, a daily market brief, ranked Discover tiers, a sector heatmap and an Ask-AI assistant that answers from live market data.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI",
+      "MySQL",
+      "React Native",
+      "LangChain",
+      "Google Cloud Run"
+    ],
+    "links": {
+      "live": "https://madmaj.com"
+    },
+    "summary": "Built at I/O Lab for Miraf Technologies as primary contributor: a Next.js web app and FastAPI back end, a data-sync service of 30+ scheduled jobs, a multi-agent analysis pipeline whose final score is computed in code, an Ask-AI agent that queries live data through guarded read-only SQL, and an iOS and Android app in React Native.",
+    "image": "/data/madmaj/01-landing.png",
+    "featured": true,
+    "config": {
+      "imageConfig": {
+        "type": "standard",
+        "maxImages": 12,
+        "consecutiveMisses": 1
+      }
+    }
+  },
+  {
+    "id": "rawaj",
+    "title": "Rawaj",
+    "description": "An AI marketing-campaign generator that turns a short brief into a complete campaign. A team of specialised AI agents, modelled on a real agency, researches trends and the brand, then produces campaign concepts, images, short videos, platform-ready social posts and a day-by-day media plan, in Arabic and English for MENA markets.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Gemini",
+      "MySQL",
+      "Google Cloud Run"
+    ],
+    "links": {
+      "live": "https://sada.miraf.sa/"
+    },
+    "summary": "Built at I/O Lab for Miraf Technologies, where I led development: an eight-stage LangGraph pipeline (account manager, strategy director, creative-director reviews, trend scout, creative team, content creator and media buyer) with live progress streamed to the UI, per-stage revise and regenerate, and AI image and video generation.",
+    "image": "/data/rawaj/01-landing.webp",
+    "featured": true,
+    "config": {
+      "imageConfig": {
+        "type": "standard",
+        "maxImages": 8,
+        "consecutiveMisses": 1
+      }
+    }
+  },
+  {
+    "id": "yamamah",
+    "title": "Yamamah",
+    "description": "An Arabic government-document intelligence platform. It reads scanned documents with GPU OCR, extracts the government bodies, decree numbers and laws they cite, links them to a knowledge graph of Saudi regulations, and lets users search the archive and chat with their documents.",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Python",
+      "FastAPI",
+      "MySQL",
+      "Gemini",
+      "ChromaDB",
+      "FAISS",
+      "Google Cloud"
+    ],
+    "links": {
+      "live": "https://yamamah.miraf.sa/"
+    },
+    "summary": "Co-built at I/O Lab for Miraf Technologies: an OCR pipeline pairing Surya OCR with a Gemma vision model that re-checks low-confidence lines, Gemini entity extraction against 260+ government bodies, hybrid RAG over a knowledge graph with FAISS and ChromaDB, and asynchronous processing on Google Cloud Tasks with three priority queues.",
+    "image": "/data/yamamah/1.png",
+    "featured": true,
+    "config": {
+      "imageConfig": {
+        "type": "standard",
+        "maxImages": 1,
+        "consecutiveMisses": 1
+      }
+    }
+  },
+  {
     "id": "RealSoftHouse",
     "title": "RealSoftHouse App",
     "description": "A comprehensive and highly scalable training center management system engineered to centralize the operations of vast educational facilities. It features powerful modules for managing the complete student lifecycle, dynamic course scheduling, employee payroll and HR tasks, detailed financial analytics, and robust role-based access controls.",
@@ -81,6 +170,33 @@
       "imageConfig": {
         "type": "standard",
         "maxImages": 1,
+        "consecutiveMisses": 1
+      }
+    }
+  },
+  {
+    "id": "realsofthouse-video",
+    "title": "RealSoftHouse Video Platform",
+    "description": "A self-hosted, Udemy-style platform for recorded courses, built to play smoothly on weak connections and to protect course videos from downloading and account sharing. Admins upload lectures that are packaged automatically for adaptive streaming, and students pick up where they left off on any device.",
+    "tech": [
+      "Next.js",
+      "NestJS",
+      "Fastify",
+      "PostgreSQL",
+      "Prisma",
+      "Redis",
+      "BullMQ",
+      "FFmpeg",
+      "HLS",
+      "Docker"
+    ],
+    "summary": "An FFmpeg worker packages each upload into an adaptive HLS ladder (144p to 1080p) encrypted with a per-video AES-128 key. Playback uses short-lived signed URLs verified by nginx, a moving watermark, a two-device limit and one active stream per account, with resumable uploads and playback-quality metrics for admins.",
+    "image": "/data/realsofthouse-video/01-sign-in.png",
+    "featured": true,
+    "config": {
+      "imageConfig": {
+        "type": "standard",
+        "maxImages": 8,
         "consecutiveMisses": 1
       }
     }

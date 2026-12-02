@@ -317,7 +317,7 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
               <>
                 <button
                   onClick={prevImage}
-                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white/90 dark:bg-black/50 backdrop-blur-sm border border-gray-200 dark:border-white/20 rounded-full flex items-center justify-center text-gray-700 dark:text-white hover:bg-white dark:hover:bg-black/70 hover:shadow-lg transition-all duration-500 ease-out hover:scale-110 touch-manipulation shadow-md"
+                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white/90 dark:bg-black/50 border border-gray-200 dark:border-white/20 rounded-full flex items-center justify-center text-gray-700 dark:text-white hover:bg-white dark:hover:bg-black/70 hover:shadow-lg transition-all duration-500 ease-out hover:scale-105 touch-manipulation shadow-md"
                   aria-label="Previous image"
                 >
                   <ChevronLeft size={20} className="sm:hidden" />
@@ -325,7 +325,7 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
                 </button>
                 <button
                   onClick={nextImage}
-                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white/90 dark:bg-black/50 backdrop-blur-sm border border-gray-200 dark:border-white/20 rounded-full flex items-center justify-center text-gray-700 dark:text-white hover:bg-white dark:hover:bg-black/70 hover:shadow-lg transition-all duration-500 ease-out hover:scale-110 touch-manipulation shadow-md"
+                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white/90 dark:bg-black/50 border border-gray-200 dark:border-white/20 rounded-full flex items-center justify-center text-gray-700 dark:text-white hover:bg-white dark:hover:bg-black/70 hover:shadow-lg transition-all duration-500 ease-out hover:scale-105 touch-manipulation shadow-md"
                   aria-label="Next image"
                 >
                   <ChevronRight size={20} className="sm:hidden" />
@@ -335,13 +335,13 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
             )}
 
             {/* Image Counter */}
-            <div className="absolute bottom-2 sm:bottom-4 right-2 sm:right-4 bg-black/50 backdrop-blur-sm text-white px-2 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
+            <div className="absolute bottom-2 sm:bottom-4 right-2 sm:right-4 bg-black/50 text-white px-2 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
               {currentImageIndex + 1} / {projectImages.length}
             </div>
 
             {/* Platform indicator */}
             {getPlatformLabel(projectImages[currentImageIndex]) && (
-              <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 bg-black/50 backdrop-blur-sm text-white px-2 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
+              <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 bg-black/50 text-white px-2 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-medium">
                 {getPlatformLabel(projectImages[currentImageIndex])}
               </div>
             )}
@@ -362,7 +362,7 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
                   className={`relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg sm:rounded-xl overflow-hidden border-2 transition-all duration-300 touch-manipulation ${
                     index === currentImageIndex
                       ? "border-purple-500 shadow-lg scale-110"
-                      : "border-gray-300 dark:border-gray-600 hover:border-purple-400 hover:scale-105"
+                      : "border-gray-300 dark:border-gray-600 hover:border-purple-400 hover:scale-[1.02]"
                   }`}
                 >
                   {/* Thumbnail Loading Spinner */}

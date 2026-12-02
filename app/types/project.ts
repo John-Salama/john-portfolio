@@ -4,6 +4,8 @@ export interface Project {
   description: string;
   tech: string[];
   links?: {
+    /** A product that is live in production (shown as "Live Site", not "Demo"). */
+    live?: string;
     website?: string;
     github?: string;
     github2?: string;
