@@ -1,6 +1,13 @@
 import { memo } from "react";
 import Image from "next/image";
-import { Mail, Phone, Github, ExternalLink, MapPin } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  Github,
+  ExternalLink,
+  MapPin,
+  Download,
+} from "lucide-react";
 import ExperienceTimeline from "./ExperienceTimeline";
 import SkillsSection from "./SkillsSection";
 
@@ -118,6 +125,16 @@ function ProfileSection() {
         <p className="text-sm lg:text-base text-gray-700 dark:text-gray-400">
           React · Node.js · Python · AI
         </p>
+
+        {/* The file lives in /public; the download attribute sets the saved file name. */}
+        <a
+          href="/John-Salama-CV.pdf"
+          download="John Salama - CV.pdf"
+          className="inline-flex items-center gap-2 mt-4 lg:mt-5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-blue-600 shadow-lg hover:shadow-xl hover:from-purple-700 hover:to-blue-700 hover:scale-[1.02] active:scale-[0.98]"
+        >
+          <Download size={16} />
+          Download CV
+        </a>
       </div>
 
       {/* About Section */}

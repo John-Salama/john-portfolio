@@ -16,6 +16,14 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
     new Set(),
   );
   const [imageLoading, setImageLoading] = useState<Set<number>>(new Set());
+  // Images that have finished loading at least once. The main image shows a
+  // spinner until its index is in this set. (<img> has no "loadstart" event,
+  // so the old onLoadStart-based spinner never appeared.)
+  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
+  const markImageLoaded = useCallback((index: number) => {
+    setLoadedImages((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+  }, []);
+  const isCurrentLoading = !loadedImages.has(currentImageIndex);
   const thumbnailsRef = useRef<HTMLDivElement>(null);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -180,13 +188,13 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
         return "object-contain bg-gray-100 dark:bg-gray-800";
       }
 
-      // For web images, use cover on larger screens, contain on mobile for better fit
+      // Always show the whole screenshot. "cover" cropped the sides of images
+      // that are wider than the 16:9 frame (sidebars and edges were cut off).
       if (isWebImage) {
-        return "object-contain lg:object-cover bg-gray-100 dark:bg-gray-800 lg:bg-transparent";
+        return "object-contain bg-gray-100 dark:bg-gray-900";
       }
 
-      // Default: contain on mobile/tablet, cover on desktop for optimal viewing
-      return "object-contain xl:object-cover bg-gray-100 dark:bg-gray-800 xl:bg-transparent";
+      return "object-contain bg-gray-100 dark:bg-gray-900";
     };
   }, [project.config]);
 
@@ -250,29 +258,26 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
         >
           <div className="relative w-full aspect-[4/3] sm:aspect-video max-h-[60vh] sm:max-h-[70vh]">
             {/* Loading Spinner */}
-            {imageLoading.has(currentImageIndex) && <LoadingSpinner />}
+            {isCurrentLoading && <LoadingSpinner />}
 
             <Image
+              // Remount per image so the previous picture never lingers while
+              // the next one is still downloading.
+              key={projectImages[currentImageIndex]}
               src={projectImages[currentImageIndex]}
               alt={`${project.title} - Image ${currentImageIndex + 1}`}
               fill
               className={`transition-opacity duration-300 ease-out ${getImageDisplayClass(
                 projectImages[currentImageIndex],
-              )} ${
-                imageLoading.has(currentImageIndex)
-                  ? "opacity-0"
-                  : "opacity-100"
-              }`}
-              priority={currentImageIndex <= 2} // Higher priority for first few images
+              )} ${isCurrentLoading ? "opacity-0" : "opacity-100"}`}
+              priority={currentImageIndex === 0}
               quality={95} // Higher quality for better user experience
-              loading={currentImageIndex <= 2 ? undefined : "lazy"} // Don't set loading when priority is true
-              onLoad={() => handleImageLoadComplete(currentImageIndex)}
-              onLoadStart={() => handleImageLoadStart(currentImageIndex)}
-              onError={(e) => {
+              onLoad={() => markImageLoaded(currentImageIndex)}
+              onError={() => {
                 console.error(
                   `Failed to load image: ${projectImages[currentImageIndex]}`,
                 );
-                handleImageLoadComplete(currentImageIndex);
+                markImageLoaded(currentImageIndex);
               }}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
             />
@@ -376,7 +381,11 @@ function ProjectGallery({ project, projectImages }: ProjectGalleryProps) {
                     src={image}
                     alt={`Thumbnail ${index + 1}`}
                     fill
-                    className={`${getImageDisplayClass(image)} ${
+                    className={`${
+                      /\/(android|ios|mobile)\//.test(image)
+                        ? getImageDisplayClass(image)
+                        : "object-cover"
+                    } ${
                       imageLoading.has(index) ? "opacity-0" : "opacity-100"
                     } transition-opacity duration-150`}
                     sizes="(max-width: 640px) 64px, 80px"
